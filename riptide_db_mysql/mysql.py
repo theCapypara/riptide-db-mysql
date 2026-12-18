@@ -35,7 +35,10 @@ class MySQLDbDriver(AbstractDbDriver):
         command = Command.from_dict(
             {
                 "image": self.service["image"],
-                "command": f"mysql -h{self.service['$name']} -uroot -p{self.service['driver']['config']['password']} {self.service['driver']['config']['database']} < /db_file",
+                "command": (
+                    f"mysql -h{self.service['$name']} -uroot -p{self.service['driver']['config']['password']} "
+                    f"{self.service['driver']['config']['database']} < /db_file"
+                ),
                 "additional_volumes": {
                     "import": {"host": absolute_path_to_import_object, "container": "/db_file", "mode": "ro"}
                 },
@@ -53,7 +56,10 @@ class MySQLDbDriver(AbstractDbDriver):
         command = Command.from_dict(
             {
                 "image": self.service["image"],
-                "command": f"mysqldump -h{self.service['$name']} -uroot -p{self.service['driver']['config']['password']} {self.service['driver']['config']['database']} > /db_folder/{name_of_file}",
+                "command": (
+                    f"mysqldump -h{self.service['$name']} -uroot -p{self.service['driver']['config']['password']} "
+                    f"{self.service['driver']['config']['database']} > /db_folder/{name_of_file}"
+                ),
                 "additional_volumes": {"export": {"host": file_dir, "container": "/db_folder", "mode": "rw"}},
             }
         )
